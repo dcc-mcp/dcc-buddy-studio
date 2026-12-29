@@ -1,0 +1,12 @@
+import {mkdir,cp,writeFile} from 'node:fs/promises';
+import {checkedArtifact} from './stage-kernel.mjs';
+const kernels=await Promise.all(['mesh.wasm','texture.wasm'].map(async name=>[name,await checkedArtifact(name)]));
+await mkdir('dist/runtime',{recursive:true});
+await cp('src','dist',{recursive:true});
+await cp('fixtures','dist/fixtures',{recursive:true});
+await mkdir('dist/vendor',{recursive:true});
+await cp('node_modules/three/build','dist/vendor/build',{recursive:true});
+await cp('node_modules/three/examples/jsm','dist/vendor/examples/jsm',{recursive:true});
+await cp('node_modules/three/LICENSE','dist/vendor/LICENSE');
+for(const [name,data] of kernels)await writeFile('dist/runtime/'+name,data);
+console.log('WASM viewer built in dist/; runtime artifacts verified');

@@ -1,0 +1,21 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {loadCompute,verifyCapabilities} from '../src/compute.mjs';
+import {executePipeline} from '../src/pipeline.mjs';
+import {checkedArtifact} from './stage-kernel.mjs';
+import {nativeEngine} from './native-engine.mjs';
+const plan=JSON.parse(await readFile('fixtures/full-plan.json','utf8')),mat=JSON.parse(await readFile('fixtures/material.json','utf8'));
+const wm=await loadCompute(await checkedArtifact('mesh.wasm')),wt=await loadCompute(await checkedArtifact('texture.wasm'));
+const nm=await nativeEngine('mesh.exe',['mesh.curve-sweep','mesh.decimate']),nt=await nativeEngine('texture.exe',['texture.pixels']);
+for(const [m,t] of [[wm,wt],[nm,nt]]){await verifyCapabilities(m,['mesh.curve-sweep','mesh.decimate']);await verifyCapabilities(t,['texture.pixels'])}
+await assert.rejects(()=>verifyCapabilities(wt,['mesh.decimate']),/Required feature not compiled/);await assert.rejects(()=>verifyCapabilities(nt,['mesh.decimate']),/Required feature not compiled/);assert.throws(()=>nt.invoke({domain:'mesh',command:'decimate',arguments:{}}),/outside the local recipe/);
+const a=await executePipeline(plan,mat,wm,wt,()=>{},'parity-r1');
+const b=await executePipeline(plan,mat,nm,nt,()=>{},'parity-r1');
+assert.deepEqual(a.sweep.mesh.triangles,b.sweep.mesh.triangles);
+assert.deepEqual(a.lod.object.faces,b.lod.object.faces);
+assert.deepEqual(a.lod.vertex_map,b.lod.vertex_map);
+assert.deepEqual(a.lod.object.vertices,b.lod.object.vertices);
+assert.equal(a.material.data.report.payload_digest,b.material.data.report.payload_digest);
+assert.equal(a.lod.stop_reason,b.lod.stop_reason);
+assert.equal(a.lod.target_faces,b.lod.target_faces);
+console.log(JSON.stringify({parity:true,source:a.lodReq.object.faces.length,actual:a.lod.object.faces.length,requested:a.lod.target_faces,stop:a.lod.stop_reason,texture:a.material.data.report.payload_digest,wasm:a.timings,native:b.timings}));

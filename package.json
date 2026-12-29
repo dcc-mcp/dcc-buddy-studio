@@ -1,0 +1,21 @@
+{
+  "name": "dcc-buddy-studio",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "stage:kernel": "node scripts/stage-kernel.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build:native": "node scripts/native-run.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:parity": "node scripts/parity.mjs",
+    "test:browser": "node scripts/browser-test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

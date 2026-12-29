@@ -89,7 +89,7 @@ Requested 216 triangles (75% target); actual default 266 (work_budget), not a
 target-reached result. A radius/height edit produced 254 triangles and changed
 normal map digest; no claim of general decimation quality, animation, physics,
 or production host integration. Native Godot source reimport/local override
-and rollback were independently proven in the preceding PC8 prototype; this
+and rollback were independently proven in the preceding local proof; this
 workspace does not yet automate that external host operation. The existing
 Compute #36 revision contract and artifact-handoff route should own receiving
 host update and explicit expected-revision checks. The next step is signed/

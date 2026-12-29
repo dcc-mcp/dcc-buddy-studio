@@ -2,7 +2,7 @@
   "source":"https://github.com/dcc-mcp/dcc-compute",
   "commit":"7ab2babe9374b1b18ac02e49133721dc547aa2a7",
   "status":"local-proof-not-released",
-  "note":"WASM demo ABI + wasm32 sweep timer fix were local unmerged patches. Hashes identify existing PC8 tested artifacts, not upstream release assets; independent build awaits Compute SDK owner.",
+  "note":"WASM demo ABI + wasm32 sweep timer fix were local unmerged patches. Hashes identify artifacts validated in the local proof, not upstream release assets; independent build awaits Compute SDK owner.",
   "artifacts":{
     "mesh.wasm":{"path":"web/pipeline-kernel.wasm","sha256":"4c3584826406f2363544796274d6d1a3eeedae536e921d39770809e795360290"},
     "texture.wasm":{"path":"web/texture-kernel.wasm","sha256":"b6a691c807c2d8127a18accd2e6423dfd417376dd002b1e3e167efec71aa62cd"},

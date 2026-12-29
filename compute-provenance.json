@@ -1,0 +1,12 @@
+{
+  "source":"https://github.com/dcc-mcp/dcc-compute",
+  "commit":"7ab2babe9374b1b18ac02e49133721dc547aa2a7",
+  "status":"local-proof-not-released",
+  "note":"WASM demo ABI + wasm32 sweep timer fix were local unmerged patches. Hashes identify artifacts validated in the local proof, not upstream release assets; independent build awaits Compute SDK owner.",
+  "artifacts":{
+    "mesh.wasm":{"path":"web/pipeline-kernel.wasm","sha256":"4c3584826406f2363544796274d6d1a3eeedae536e921d39770809e795360290"},
+    "texture.wasm":{"path":"web/texture-kernel.wasm","sha256":"b6a691c807c2d8127a18accd2e6423dfd417376dd002b1e3e167efec71aa62cd"},
+    "mesh.exe":{"path":"target/release/dcc-compute.exe","sha256":"bb407ceb3314b07e4e9b6b10d1bbf01a9319520750456cf2d3d3c726a0c43f4e"},
+    "texture.exe":{"path":"target-texture/release/dcc-compute.exe","sha256":"0d3ed1964e034c285403e6212d4fabf8f43236355e2f42051e5fed5d18ffdd1b"}
+  }
+}

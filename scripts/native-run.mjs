@@ -1,0 +1,13 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {nativeEngine} from './native-engine.mjs';
+import {executePipeline} from '../src/pipeline.mjs';
+import {verifyCapabilities} from '../src/compute.mjs';
+import {createDocument,readDocument,activeRevision,sourceRevision} from '../src/document.mjs';
+const input=process.argv[2];
+const doc=input?readDocument(JSON.parse(await readFile(input,'utf8'))):createDocument(JSON.parse(await readFile('fixtures/full-plan.json','utf8')));
+const mat=JSON.parse(await readFile('fixtures/material.json','utf8'));
+const mesh=await nativeEngine('mesh.exe',['mesh.curve-sweep','mesh.decimate']),texture=await nativeEngine('texture.exe',['texture.pixels']);
+await verifyCapabilities(mesh,['mesh.curve-sweep','mesh.decimate']);await verifyCapabilities(texture,['texture.pixels']);
+const result=await executePipeline(activeRevision(doc).recipe,mat,mesh,texture,({stage,ms})=>console.log(stage,ms),sourceRevision(doc));
+await mkdir('out/native',{recursive:true});await writeFile('out/native/recipe.json',JSON.stringify(doc,null,2));await writeFile('out/native/result.json',JSON.stringify(result));
+console.log(JSON.stringify({backend:'native-cli',revision:sourceRevision(doc),source_faces:result.lodReq.object.faces.length,target_faces:result.lod.target_faces,actual_faces:result.lod.object.faces.length,stop_reason:result.lod.stop_reason,texture_digest:result.material.data.report.payload_digest}));
